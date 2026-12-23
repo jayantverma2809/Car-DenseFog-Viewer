@@ -30,7 +30,7 @@
     <label><input type="radio" name="vis" value="30" checked><span>30 to 50 m</span></label>
     <label><input type="radio" name="vis" value="50"><span>50 to 100 m</span></label>
     <label><input type="radio" name="vis" value="100"><span>More than 100 m</span></label>
-    <p class="small">A car is about 4.5 m long. If unsure, choose the shorter distance.</p></fieldset>
+    <p class="small">A car is about 4.5 m long. At night, judge by the road surface, not by lights: they show from much further away than people, animals or unlit vehicles. If unsure, choose the shorter distance.</p></fieldset>
   <fieldset class="row"><legend>Road</legend>
     <label><input type="radio" name="road" value="wet" checked><span>Dry or wet</span></label>
     <label><input type="radio" name="road" value="ice"><span>Ice or snow</span></label></fieldset>
@@ -54,6 +54,7 @@
   <div id="bar">
     <button class="back">Close</button>
     <label>Haze removal<input id="strength" type="range" min="0" max="100" value="80"></label>
+    <select id="mode" aria-label="Light"><option value="auto">Auto</option><option value="day">Day</option><option value="night">Night</option></select>
     <button id="split" aria-pressed="false">Compare</button>
   </div>
 </section>

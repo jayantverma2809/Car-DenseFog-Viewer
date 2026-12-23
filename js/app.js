@@ -114,7 +114,7 @@ async function startView(kind, file) {
     if (feed !== cover.feed) { cover.feed = feed; paint(); }
     if ($('cover').textContent) { prev = 0; return; }
     try {
-      dehazer.render(source, ...size(), $('strength').value / 100, $('split').getAttribute('aria-pressed') === 'true' ? .5 : 0, now);
+      dehazer.render(source, ...size(), $('strength').value / 100, $('split').getAttribute('aria-pressed') === 'true' ? .5 : 0, now, $('mode').value);
       if (dehazer.gl.isContextLost()) throw new Error();
     } catch { cover.error = 'The picture stopped. Reload the page.'; paint(); }
     // Drop resolution if the device can't keep up.
