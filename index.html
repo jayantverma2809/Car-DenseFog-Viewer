@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fog Helper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Clears light haze from a live camera view for passengers and parked cars, and gives drivers spoken speed alerts.">
+<meta name="theme-color" content="#0b4ea2">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header><h1>Fog Helper</h1><p>Spoken speed alerts for the driver. A clearer camera view for everyone else.</p></header>
+  <nav>
+    <button id="go-driver" class="main"><b>I'm the driver</b><span>Voice only. Set it up before you set off.</span></button>
+    <button id="go-passenger"><b>I'm a passenger</b><span>Live camera with haze reduced</span></button>
+    <button id="go-parked"><b>I'm parked</b><span>Same view. It hides if the car moves.</span></button>
+    <label id="go-file" tabindex="0"><b>Open a photo or video</b><span>Try the filter on a file</span><input id="file" type="file" accept="image/*,video/*"></label>
+  </nav>
+  <p class="limit"><strong>It can't see through fog.</strong> It brings out faint detail in light haze. People, animals and vehicles the camera can't pick up stay invisible, even when the picture looks clear.</p>
+  <p class="small">Pictures and location stay on this device.</p>
+</main>
+
+<section id="setup" hidden>
+  <button class="back">Back</button>
+  <h2>Before you set off</h2>
+  <fieldset><legend>How far can you clearly see?</legend>
+    <label><input type="radio" name="vis" value="0"><span>Less than 30 m</span></label>
+    <label><input type="radio" name="vis" value="30" checked><span>30 to 50 m</span></label>
+    <label><input type="radio" name="vis" value="50"><span>50 to 100 m</span></label>
+    <label><input type="radio" name="vis" value="100"><span>More than 100 m</span></label>
+    <p class="small">A car is about 4.5 m long. If unsure, choose the shorter distance.</p></fieldset>
+  <fieldset class="row"><legend>Road</legend>
+    <label><input type="radio" name="road" value="wet" checked><span>Dry or wet</span></label>
+    <label><input type="radio" name="road" value="ice"><span>Ice or snow</span></label></fieldset>
+  <fieldset class="row"><legend>Speed in</legend>
+    <label><input type="radio" name="unit" value="kmh" checked><span>km/h</span></label>
+    <label><input type="radio" name="unit" value="mph"><span>mph</span></label></fieldset>
+  <p id="advice" role="status"></p>
+  <button id="start-driver" class="main">Start voice alerts</button>
+  <p class="small">Turn the volume up and keep this page open. Alerts stop if the screen locks or you switch apps.</p>
+</section>
+
+<section id="driving" hidden>
+  <h2>Voice alerts on</h2><p>Eyes on the road.</p>
+  <button id="end-driver">End</button>
+</section>
+
+<section id="view" hidden>
+  <canvas id="canvas"></canvas>
+  <div id="cover" role="status"></div>
+  <p id="warn">Not for driving. Can miss people and vehicles.</p>
+  <div id="bar">
+    <button class="back">Close</button>
+    <label>Haze removal<input id="strength" type="range" min="0" max="100" value="80"></label>
+    <button id="split" aria-pressed="false">Compare</button>
+  </div>
+</section>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
